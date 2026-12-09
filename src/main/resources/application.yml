@@ -7,6 +7,15 @@ spring:
       include-message: never
   lifecycle:
     timeout-per-shutdown-phase: 30s
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: "{store.storage.max-file-size-bytes}B"
+      max-request-size: ${STORAGE_MAX_REQUEST_SIZE:6MB}
+      file-size-threshold: 0B
+  mvc:
+    problemdetails:
+      enabled: true
 server:
   port: 9099
   shutdown: graceful
@@ -23,7 +32,6 @@ store:
     max-page-size: 100
   export:
     enabled: false
-
   storage:
     root-directory: ${STORAGE_ROOT:./storage/tickets}
     max-file-size-bytes: ${STORAGE_MAX_FILE_SIZE_BYTES:5242880}

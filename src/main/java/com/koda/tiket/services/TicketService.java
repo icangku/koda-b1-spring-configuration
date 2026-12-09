@@ -7,7 +7,7 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 
 import com.koda.tiket.config.TicketProperties;
-import com.koda.tiket.exception.InvalidTicketException;
+import com.koda.tiket.exception.InvalidTicketRequestException;
 import com.koda.tiket.exception.TicketRuleValidationException;
 import com.koda.tiket.interfaces.TicketRepository;
 import com.koda.tiket.models.Ticket;
@@ -23,17 +23,17 @@ public class TicketService {
 
   public Optional<Ticket> findById(long id) {
     if (id <= 0)
-      throw new InvalidTicketException("id <=0");
+      throw new InvalidTicketRequestException("id <=0");
     return repo.findById(id);
   }
 
   public TicketPage findPage(long afterId, int size) {
     if (afterId < 0) {
-      throw new InvalidTicketException("Must be positive");
+      throw new InvalidTicketRequestException("Must be positive");
     }
 
     if (size < 1 || size > properties.maxPageSize()) {
-      throw new InvalidTicketException("Page size must be between 1 and 100");
+      throw new InvalidTicketRequestException("Page size must be between 1 and 100");
     }
 
     List<Ticket> results = repo.findAfter(afterId, size + 1);
@@ -75,7 +75,7 @@ public class TicketService {
 
   private void validateId(long id) {
     if (id <= 0) {
-      throw new InvalidTicketException("Product ID <= 0");
+      throw new InvalidTicketRequestException("Product ID <= 0");
     }
   }
 }
